@@ -83,11 +83,16 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Миграции
 using (var scope = app.Services.CreateScope())
 {
-    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var services = scope.ServiceProvider;
+    var dbContext = services.GetRequiredService<ApplicationDbContext>();
+
+    // Миграции
     dbContext.Database.Migrate();
+    
+    // Создаем роли и учетную запись Supervisor
+    await DbInitializer.SeedRolesAndSupervisorAsync(services, app.Configuration);
 }
 
 app.Run();

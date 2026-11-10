@@ -18,7 +18,7 @@ public class TokenService : ITokenService
         _userManager = userManager;
     }
 
-    public async Task<string> GenerateJwtTokenAsync(ApplicationUser user, Guid borrowerId)
+    public async Task<string> GenerateJwtTokenAsync(ApplicationUser user, Guid? borrowerId = null)
     {
         var jwtSettings = _config.GetSection("Jwt");
         var secretKey = jwtSettings["Key"] ?? throw new InvalidOperationException("JWT Key not configured");
@@ -30,9 +30,13 @@ public class TokenService : ITokenService
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new(ClaimTypes.Email, user.Email ?? string.Empty),
             new(ClaimTypes.GivenName, user.FirstName),
-            new(ClaimTypes.Surname, user.LastName),
-            new("borrower_id", borrowerId.ToString())
+            new(ClaimTypes.Surname, user.LastName)
         };
+
+        if (borrowerId.HasValue)
+        {
+            claims.Add(new Claim("borrower_id", borrowerId.Value.ToString()));
+        }
 
         var roles = await _userManager.GetRolesAsync(user);
         foreach (var role in roles)

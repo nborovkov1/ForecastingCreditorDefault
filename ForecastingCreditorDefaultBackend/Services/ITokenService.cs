@@ -4,5 +4,5 @@ namespace ForecastingCreditorDefaultBackend.Services;
 
 public interface ITokenService
 {
-    Task<string> GenerateJwtTokenAsync(ApplicationUser user, Guid borrowerId);
+    Task<string> GenerateJwtTokenAsync(ApplicationUser user, Guid? borrowerId = null);
 }

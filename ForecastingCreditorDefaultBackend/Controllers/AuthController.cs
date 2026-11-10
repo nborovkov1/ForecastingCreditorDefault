@@ -31,28 +31,33 @@ public class AuthController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> RegisterBorrower([FromBody] RegisterBorrowerDto dto)
     {
-        // 1. Проверка уникальности Email, Паспорта и СНИЛС
+        // Проверка уникальности Email
         if (await _userManager.FindByEmailAsync(dto.Email) is not null)
         {
             return BadRequest(new { Message = "Пользователь с таким Email уже зарегистрирован." });
         }
 
+        // Проверка уникальности Паспорта
         var isPassportTaken = await _context.Borrowers.AnyAsync(b => b.PassportNumber == dto.PassportNumber);
+
         if (isPassportTaken)
         {
             return BadRequest(new { Message = "Заёмщик с указанным номером паспорта уже существует." });
         }
 
+        // Проверка уникальности СНИЛС
         var isSnilsTaken = await _context.Borrowers.AnyAsync(b => b.Snils == dto.Snils);
+
         if (isSnilsTaken)
         {
             return BadRequest(new { Message = "Заёмщик с указанным СНИЛС уже существует." });
         }
 
-        // 2. Атомарное создание пользователя и профиля заёмщика
         await using var transaction = await _context.Database.BeginTransactionAsync();
+
         try
         {
+            // Создание пользовател
             var user = new ApplicationUser
             {
                 Id = Guid.NewGuid(),
@@ -64,11 +69,22 @@ public class AuthController : ControllerBase
             };
 
             var userResult = await _userManager.CreateAsync(user, dto.Password);
+
             if (!userResult.Succeeded)
             {
                 return BadRequest(userResult.Errors);
             }
 
+            // Выдача роли Заёмщик
+            var roleResult = await _userManager.AddToRoleAsync(user, "Borrower");
+
+            if (!roleResult.Succeeded)
+            {
+                await transaction.RollbackAsync();
+                return BadRequest(roleResult.Errors);
+            }
+
+            // Создание заёмщика
             var borrower = new Borrower
             {
                 Id = Guid.NewGuid(),
@@ -113,21 +129,20 @@ public class AuthController : ControllerBase
             return Unauthorized(new { Message = "Неверный Email или пароль." });
         }
 
+        // Если есть профиль заёмщика — подтягиваем его Id
         var borrower = await _context.Borrowers.FirstOrDefaultAsync(b => b.UserId == user.Id);
-        if (borrower is null)
-        {
-            return BadRequest(new { Message = "Профиль заёмщика для данной учетной записи не найден." });
-        }
+        var roles = await _userManager.GetRolesAsync(user);
 
-        var token = await _tokenService.GenerateJwtTokenAsync(user, borrower.Id);
+        var token = await _tokenService.GenerateJwtTokenAsync(user, borrower?.Id);
 
         return Ok(new AuthResponseDto
         {
             Token = token,
             UserId = user.Id,
-            BorrowerId = borrower.Id,
+            BorrowerId = borrower?.Id,
             Email = user.Email ?? string.Empty,
-            FullName = $"{user.LastName} {user.FirstName}"
+            FullName = $"{user.LastName} {user.FirstName}",
+            Roles = roles
         });
     }
 }
