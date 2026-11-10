@@ -10,7 +10,6 @@ public static class DbInitializer
         var roleManager = serviceProvider.GetRequiredService<RoleManager<ApplicationRole>>();
         var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
-        // 1. Инициализация системных ролей
         string[] roles = ["Supervisor", "Admin", "Borrower"];
 
         foreach (var roleName in roles)
