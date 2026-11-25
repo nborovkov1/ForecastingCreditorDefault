@@ -32,5 +32,17 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=forecasting_creditor_default_db;Username=postgres;Password=postgres
       
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: forecasting-client
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    networks:
+      - default
+      
 volumes:
   pgdata:
