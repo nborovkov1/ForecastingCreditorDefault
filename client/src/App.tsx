@@ -4,6 +4,8 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { Navbar } from './components/Navbar';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { CalculatorPage } from './pages/CalculatorPage';
+import { HistoryPage } from './pages/HistoryPage';
 
 function App() {
   return (
@@ -18,9 +20,7 @@ function App() {
             path="/calculator"
             element={
               <ProtectedRoute allowedRoles={['Borrower']}>
-                <div className="pageContainer">
-                  <h2>Кредитный калькулятор (в разработке)</h2>
-                </div>
+                <CalculatorPage />
               </ProtectedRoute>
             }
           />
@@ -29,9 +29,7 @@ function App() {
             path="/history"
             element={
               <ProtectedRoute allowedRoles={['Borrower']}>
-                <div className="pageContainer">
-                  <h2>История расчетов (в разработке)</h2>
-                </div>
+                <HistoryPage />
               </ProtectedRoute>
             }
           />
