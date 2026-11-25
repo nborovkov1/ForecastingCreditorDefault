@@ -71,3 +71,51 @@ export interface CalculationHistoryItemDto {
   totalPayment: number;
   overpayment: number;
 }
+
+export interface BankResponseDto {
+  id: string;
+  name: string;
+  bic: string;
+  inn: string;
+  licenseNumber?: string | null;
+  isActive: boolean;
+  ratesCount: number;
+}
+
+export interface CreateBankDto {
+  name: string;
+  bic: string;
+  inn: string;
+  licenseNumber?: string | null;
+  isActive: boolean;
+}
+
+export interface UpdateBankDto extends CreateBankDto {}
+
+export interface RateResponseDto {
+  id: string;
+  bankId: string;
+  bankName: string;
+  title: string;
+  loanType: number;
+  minAmount: number;
+  maxAmount: number;
+  minTermMonths: number;
+  maxTermMonths: number;
+  baseInterestRate: number;
+  isCollateralRequired: boolean;
+}
+
+export interface CreateRateDto {
+  bankId: string;
+  title: string;
+  loanType: number;
+  minAmount: number;
+  maxAmount: number;
+  minTermMonths: number;
+  maxTermMonths: number;
+  baseInterestRate: number;
+  isCollateralRequired: boolean;
+}
+
+export interface UpdateRateDto extends CreateRateDto {}

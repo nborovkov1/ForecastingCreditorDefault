@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { CalculatorPage } from './pages/CalculatorPage';
 import { HistoryPage } from './pages/HistoryPage';
+import { AdminPage } from './pages/AdminPage';
 
 function App() {
   return (
@@ -38,9 +39,7 @@ function App() {
             path="/admin"
             element={
               <ProtectedRoute allowedRoles={['Supervisor', 'Admin']}>
-                <div className="pageContainer">
-                  <h2>Панель управления Supervisor (в разработке)</h2>
-                </div>
+                <AdminPage />
               </ProtectedRoute>
             }
           />
