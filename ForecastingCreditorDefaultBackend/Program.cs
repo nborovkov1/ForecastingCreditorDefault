@@ -63,6 +63,8 @@ builder.Services.AddAuthorization();
 // Добавление контроллеров
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<ICreditForecastingService, CreditForecastingService>();
 
 // Swagger для теста
 builder.Services.AddSwaggerGen();

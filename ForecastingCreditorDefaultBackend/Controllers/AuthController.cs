@@ -108,7 +108,8 @@ public class AuthController : ControllerBase
                 UserId = user.Id,
                 BorrowerId = borrower.Id,
                 Email = user.Email,
-                FullName = $"{user.LastName} {user.FirstName}"
+                FullName = $"{user.LastName} {user.FirstName}",
+                Roles = []
             });
         }
         catch (Exception ex)
