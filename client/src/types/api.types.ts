@@ -61,7 +61,7 @@ export interface CreditForecastResponseDto {
 
 export interface CalculationHistoryItemDto {
   id: string;
-  createdAt: string;
+  calculatedAt: string;
   bankName: string;
   rateTitle: string;
   annualInterestRate: number;

@@ -68,7 +68,7 @@ export const HistoryPage: React.FC = () => {
             <tbody>
               {items.map((item) => (
                 <tr key={item.id}>
-                  <td>{formatDate(item.createdAt)}</td>
+                  <td>{formatDate(item.calculatedAt)}</td>
                   <td className={styles.bankCell}>
                     {item.bankName}
                     <span className={styles.rateSub}>{item.rateTitle}</span>
