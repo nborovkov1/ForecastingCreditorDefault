@@ -30,8 +30,8 @@ services:
       - "8080:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=forecasting_creditor_default_db;Username=postgres;Password=postgres
-      
+      - ConnectionStrings__DefaultConnection=Host=ep-delicate-bar-bho8j705.c-10.eu-central-1.aws.neon.tech;Port=5432;Database=neondb;Username=neondb_owner;Password=npg_zDrY6hkJ0wSV;Ssl Mode=Require;Trust Server Certificate=true
+
   client:
     build:
       context: ./client
@@ -43,6 +43,6 @@ services:
       - api
     networks:
       - default
-      
+
 volumes:
   pgdata:
